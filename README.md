@@ -49,6 +49,10 @@ corner; pass `k` to override when two neighbours overlap wrongly.
 The menu lists four upcoming topics under “Coming soon” (`SOON` in `js/main.js`). Ideas: duck curve & dispatch
 order, frequency and inertia, transmission losses, capacity vs energy, a whole-grid scene mixing all six sources.
 
+## Interview prep
+
+Group 00 (`PREP` in `js/main.js`) is a temporary interview playlist: the question-and-answer lessons in `js/lessons/prep.js` plus existing trader lessons moved there. To put every lesson back in its own group, empty `PREP` and set `LANDING` to `wholesale`.
+
 ## Trader label
 
 Set `track: 'trader'` on a lesson to give it a TRADER badge in the menu and header and to include it in the menu's All / Core / Trader filter (stored in `localStorage` as `grid-filter`).

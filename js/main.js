@@ -53,6 +53,7 @@ import ohio from './lessons/ohio.js';
 import excel from './lessons/excel.js';
 import cases from './lessons/cases.js';
 import sandbox from './lessons/sandbox.js';
+import { gameplan, techbook, techmarket, techdesk, fit } from './lessons/prep.js';
 
 // Add a lesson = import it above and list it in SOURCES or GRID_LESSONS.
 const FOUNDATION_LESSONS = [electricity, energy]; // from the Renewable Energy Technology Fundamentals notes: electricity and energy basics
@@ -63,11 +64,14 @@ const SYSTEM_LESSONS = [metrics, loadcurves, loadweather, variable, storage, dem
 const TRANSITION_LESSONS = [history, costs, efficiency, enabling, der, spiral, zerocost, access]; // from the Renewable Energy Futures notes
 const TOOL_LESSONS = [windeng, pveng, storagetech, bvp, inverters, sandbox]; // deep dives and an interactive model
 const TRADER_LESSONS = [ohio, auctions, capacity, regulation, sqldrills, excel, cases, fundamentals]; // add-on track for power-trading roles; every lesson carries track: 'trader'
-const LESSONS = [...FOUNDATION_LESSONS, ...SOURCES, ...GRID_LESSONS, ...PROJECT_LESSONS, ...SYSTEM_LESSONS, ...TRANSITION_LESSONS, ...TOOL_LESSONS, ...TRADER_LESSONS];
+// Interview prep playlist, in study order. Listed lessons move here from their usual group; empty PREP to put them back.
+const PREP = [gameplan, techbook, techmarket, techdesk, fit, position, forwards, retailer, wholesale, ohio, capacity, loadweather, excel, sqldrills, cases, fundamentals];
+const rest = (list) => list.filter((l) => !PREP.includes(l));
+const LESSONS = [...PREP, ...rest([...FOUNDATION_LESSONS, ...SOURCES, ...GRID_LESSONS, ...PROJECT_LESSONS, ...SYSTEM_LESSONS, ...TRANSITION_LESSONS, ...TOOL_LESSONS, ...TRADER_LESSONS])];
 const BRAND = 'GRID / EXPLAINED';
 const TAB_TITLE = 'Grid Explained';       // browser tab title, the same on every page
-const LANDING = 'wholesale';                  // lesson shown when the page opens without a #/lesson link
-const GROUPS = [['01', 'Foundations', FOUNDATION_LESSONS], ['02', 'Sources', SOURCES], ['03', 'The grid', GRID_LESSONS], ['04', 'Projects & finance', PROJECT_LESSONS], ['05', 'Electricity systems', SYSTEM_LESSONS], ['06', 'The energy transition', TRANSITION_LESSONS], ['07', 'Deep dives & sandbox', TOOL_LESSONS], ['08', 'Trader desk', TRADER_LESSONS]];
+const LANDING = 'gameplan';                  // lesson shown when the page opens without a #/lesson link
+const GROUPS = [['00', 'Interview prep', PREP], ...[['01', 'Foundations', FOUNDATION_LESSONS], ['02', 'Sources', SOURCES], ['03', 'The grid', GRID_LESSONS], ['04', 'Projects & finance', PROJECT_LESSONS], ['05', 'Electricity systems', SYSTEM_LESSONS], ['06', 'The energy transition', TRANSITION_LESSONS], ['07', 'Deep dives & sandbox', TOOL_LESSONS], ['08', 'Trader desk', TRADER_LESSONS]].map(([n, name, list]) => [n, name, rest(list)])];
 const SOON = [];
 
 const $ = (s, r = document) => r.querySelector(s);

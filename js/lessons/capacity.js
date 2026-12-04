@@ -75,7 +75,7 @@ export default {
     },
     {
       short: 'Auctions', tag: 'NUMBERS', title: 'Know the last three clearing prices',
-      body: [`PJM’s auctions for the 2026/27, 2027/28 and 2028/29 delivery years cleared at $${AUCTIONS[0][1]}, $${AUCTIONS[1][1]} and $${AUCTIONS[2][1]} per MW-day. All three cleared at the price cap that FERC approved for these auctions, so they show the cap, not a market-clearing level. Figures are from PJM’s published Base Residual Auction results; check pjm.com for the latest.`,
+      body: [`PJM’s auctions for the 2026/27, 2027/28 and 2028/29 delivery years cleared at $${AUCTIONS[0][1]}, $${AUCTIONS[1][1]} and $${AUCTIONS[2][1]} per MW-day. All three cleared at the price cap that FERC approved for these auctions, so they show the cap, not a market-clearing level. Figures are from PJM’s published Base Residual Auction results. A third-party calendar has the 2029/30 auction opening December 9, 2026; check pjm.com for the latest.`,
         'Part of the pressure comes from forecast demand growth, including data centres, against a tight supply.'],
       callout: { k: 'key', t: 'Quote the three prices and their trend, and be able to convert any of them into $/MWh for a given customer.' },
       focus: ['iso', 'sup'], flows: ['f-iso'],
