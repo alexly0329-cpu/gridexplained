@@ -49,9 +49,9 @@ corner; pass `k` to override when two neighbours overlap wrongly.
 The menu lists four upcoming topics under “Coming soon” (`SOON` in `js/main.js`). Ideas: duck curve & dispatch
 order, frequency and inertia, transmission losses, capacity vs energy, a whole-grid scene mixing all six sources.
 
-## Interview prep
+## Study notes
 
-Group 00 (`PREP` in `js/main.js`) is a temporary interview playlist: the question-and-answer lessons in `js/lessons/prep.js` plus existing trader lessons moved there. To put every lesson back in its own group, empty `PREP` and set `LANDING` to `wholesale`.
+`js/lessons/deskbasics.js` holds three lessons I am working through for my own learning: `techmarket` (group 03), `techbook` (group 04) and `techdesk` (group 08).
 
 ## Trader label
 
