@@ -33,7 +33,7 @@ export default {
     s.card('choice', 'RETAIL CHOICE', list([['Customers may pick a supplier', 'or stay on utility default'], ['Suppliers are certified', 'and file with the state'], ['Contract rules differ', 'homes are protected more than firms']], { gap: 36 }), { w: 300, h: 150, from: 1, until: 1 });
     s.card('rec', 'A RENEWABLE-CREDIT EXAMPLE', bars([{ label: 'Sales (MWh)', value: SALES, t: fmt(SALES), color: '#cfc0e8' }, { label: 'Credits owed', value: RECS, t: fmt(RECS), color: '#a6d38b' }, { label: `Cost at $${REC}`, value: RECCOST, t: `$${fmt(RECCOST)}`, color: '#f6d77e', sc: 1 }], { w: 300, labelW: 92, max: SALES, fmt: (v, r) => r.t, y0: 40, h: 20, gap: 14, note: `a made-up ${RPS * 100}% rule: $${PERMWH} per MWh sold` }), { w: 300, h: 160, from: 2, until: 2 });
     s.card('ma', 'LAYERS OF A TRADE', list([['Master agreement', 'standard terms, signed once'], ['Confirmation', 'the price, volume and dates of one deal'], ['Credit annex', 'limits and collateral rules'], ['Netting', 'one balance across all deals']], { gap: 33 }), { w: 300, h: 170, from: 3, until: 3 });
-    s.card('conduct', 'WHAT IS OFF LIMITS', list([['False or misleading statements', 'in trades or reports'], ['Fake trades and wash trades', 'to move a price or show volume'], ['Using non-public information', 'about plants, lines or customers'], ['Hiding a trade', 'records must be kept and complete']], { gap: 33 }), { w: 300, h: 170, from: 4, until: 4 });
+    s.card('conduct', 'WHAT IS OFF LIMITS', list([['Wash trades', 'offsetting deals that fake volume'], ['Marking the close', 'trading to move a settlement price'], ['False reports', 'to index publishers or the ISO'], ['Cross-product schemes', 'a losing trade that lifts an FTR or swap']], { gap: 33 }), { w: 300, h: 170, from: 4, until: 4 });
     s.card('habit', 'COMPLIANCE HABITS', list([['Write it down', 'every deal has a record'], ['Stay inside limits', 'size, tenor, counterparty'], ['Say what you do not know', 'and ask before acting'], ['Keep the trail', 'emails and chats are records']], { gap: 33 }), { w: 300, h: 170, from: 5, until: 5 });
   },
   steps: [
@@ -67,9 +67,9 @@ export default {
     },
     {
       short: 'Conduct', tag: 'PROBLEM', title: 'What traders must not do',
-      body: ['Federal rules forbid fraud and manipulation in wholesale power markets: false statements, sham trades meant to move a price, and trading on illegal inside information. Regulators and ISOs watch for patterns in the data.',
-        'Records must be kept and complete. Do not assume that a message is private or temporary.'],
-      callout: { k: 'warn', t: 'Intent matters, but so does appearance. If a trade would be hard to explain, ask first.' },
+      body: ['FERC’s Anti-Manipulation Rule bans fraud in wholesale power and gas: wash trades that fake volume, marking the close to move a settlement price, false reports to price-index publishers, withholding supply, and cross-product schemes where a losing physical trade lifts an FTR or swap. Market monitors look for these patterns in the data.',
+        'Recklessness counts as intent, and FERC need not show that anyone lost money. Records must be kept and complete; do not assume a message is private or temporary.'],
+      callout: { k: 'warn', t: 'If a trade would be hard to explain, ask first.' },
       focus: ['ferc', 'iso', 'sup'], flows: ['f-fed', 'f-iso'],
     },
     {

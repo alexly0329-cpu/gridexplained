@@ -38,13 +38,13 @@ export default {
     s.card('cong', 'WHY THE PRICES SPLIT', list([['The line is full', 'cheap power cannot all get through'], ['Local plant runs instead', 'the peaker sets the price at B'], ['Price gap = cost of the limit', `$${PB - PA} between B and A`]], { gap: 36 }), { w: 300, h: 150, from: 3, until: 3 });
     s.card('hub', 'WHERE PRICES ARE QUOTED', list([['Node', 'one point on the grid'], ['Hub', 'a basket of nodes, used for trading'], ['Zone', 'an area; retail load is settled here'], ['Basis', 'zone price minus hub price']], { gap: 33 }), { w: 300, h: 170, from: 4, until: 4 });
     s.card('other', 'BEYOND ENERGY', list([['Capacity', 'paid to be available, bought years ahead'], ['Regulation and reserves', 'fast backup and frequency control'], ['Both pass to suppliers', 'as costs on every MWh served']], { gap: 36 }), { w: 300, h: 150, from: 5, until: 5 });
-    s.card('ftr', 'A CONGESTION HEDGE', list([['Right between two points', 'pays the price difference'], ['Bought at auction', 'before the month or year starts'], ['Offsets the basis cost', 'when load sits behind a constraint']], { gap: 36 }), { w: 300, h: 150, from: 6, until: 6 });
+    s.card('ftr', 'A CONGESTION HEDGE', list([['Right between two points', 'pays the day-ahead congestion gap'], ['Allocated or auctioned', 'ARRs to load, auctions for anyone'], ['Can pay negative', 'when congestion reverses']], { gap: 36 }), { w: 300, h: 150, from: 6, until: 6 });
   },
   steps: [
     {
       short: 'The ISO', tag: 'CONCEPT', title: 'A neutral operator runs the market',
-      body: ['In most of North America an independent system operator, or regional transmission organisation, runs the grid and the wholesale market for its region. It dispatches plants, publishes prices and settles the money.',
-        'Ohio sits inside PJM. Texas has ERCOT, New York has NYISO, and so on. A supplier that serves customers in a region has to deal with that region’s rules.'],
+      body: ['An independent system operator, or regional transmission organisation, runs the grid and the wholesale market for regions home to about two-thirds of the US population. It dispatches plants, publishes prices and settles the money. The Southeast and most of the West still trade bilaterally.',
+        'Ohio sits inside PJM. Texas has ERCOT, New York has NYISO, and so on. FERC oversees every ISO except ERCOT. A supplier that serves customers in a region has to deal with that region’s rules.'],
       callout: { k: 'key', t: 'The ISO owns neither plants nor wires. It is the referee that matches supply and demand every few minutes.' },
       focus: ['iso', 'gA', 'gB'], flows: ['f-iso'],
     },
@@ -52,20 +52,20 @@ export default {
       short: 'Two markets', tag: 'CONCEPT', title: 'Day-ahead and real-time',
       body: ['In the day-ahead market, generators and buyers submit offers and bids for each hour of tomorrow. The ISO clears them and the result is a firm, financial schedule.',
         'In real time, actual conditions differ from the plan, so the ISO re-dispatches every five minutes. Any gap between your day-ahead position and what actually happens is settled at the real-time price.'],
-      callout: { k: 'know', t: 'Day-ahead is where most volume is priced. Real-time is where surprises cost or earn money.' },
+      callout: { k: 'know', t: 'About 95% of load is scheduled day-ahead. Real-time clears the rest, at far more volatile prices.' },
       focus: ['iso', 'gA', 'city'], flows: ['f-line', 'f-iso'], stats: { da: 'hourly, firm', rt: '5-minute' },
     },
     {
       short: 'Price parts', tag: 'NUMBERS', title: 'A price made of three parts',
       body: [`A locational marginal price, or LMP, is the cost of one more MWh at one place. It has three parts: an energy component that is the same system-wide, a congestion component, and a loss component for the power lost on the way.`,
         `Take illustrative numbers. At A the energy part is $${A.e}, congestion is $${A.c} and losses are $${A.l}, so $${PA}. At B, behind a constrained line, congestion adds $${B.c} and losses $${B.l}, so $${PB}.`],
-      callout: { k: 'key', t: 'The energy part is common. All the local differences live in congestion and losses.' },
+      callout: { k: 'key', t: 'The energy part is common; local differences live in congestion and losses. How the total splits depends on the ISO’s reference point, and either part can be negative, so compare totals.' },
       focus: ['gA', 'city', 'pA', 'pB'], flows: ['f-line'], stats: { cong: `$${B.c} at B` },
     },
     {
       short: 'Congestion', tag: 'CONCEPT', title: 'When the line is full',
       body: ['Transmission lines have limits. When the cheapest plant is on the far side of a full line, the ISO must run a dearer plant near the load instead. The price near the load rises, and the price near the cheap plant stays low.',
-        `That is congestion. The gap of $${PB - PA} here is what the limit costs, hour by hour, and it changes with weather and outages.`],
+        `That is congestion. The gap of $${PB - PA} here is what the limit costs, hour by hour, and it changes with weather and outages. With a full line two plants are marginal at once, so a load price can sit between their costs: $15 with plants at $10 and $20 in a textbook three-node case.`],
       callout: { k: 'warn', t: 'A supplier buying at a hub and selling at a zone behind a constraint can lose money on the gap even if the hub price is flat.' },
       focus: ['gA', 'gB', 'pylon', 'pyl', 'city', 'pA', 'pB'], flows: ['f-line', 'f-peak'], stats: { cong: `$${PB - PA} gap` },
     },
@@ -85,8 +85,8 @@ export default {
     },
     {
       short: 'Hedging', tag: 'METHOD', title: 'Hedging the gap between places',
-      body: ['A financial transmission right pays its holder the price difference between two points. If you serve load at B but buy at A, a right from A to B pays you when congestion widens the gap.',
-        'The rights are sold in auctions before the period begins, so the hedge has a price too, and it only protects against the part of the gap the auction priced.'],
+      body: ['A financial transmission right pays its holder the difference in day-ahead congestion prices between two points. If you serve load at B but buy at A, a right from A to B pays you when congestion widens the gap, and charges you if congestion runs the other way.',
+        'Load-serving entities are allocated rights, as auction revenue rights; anyone creditworthy can buy them in ISO auctions before the period begins. The hedge covers day-ahead congestion only, not losses or real-time gaps.'],
       callout: { k: 'know', t: 'Hedging congestion is one more layer on top of hedging the hub price. The forward curves lesson covers the hub.' },
       focus: ['gA', 'city', 'pyl', 'pA', 'pB'], flows: ['f-line'],
     },

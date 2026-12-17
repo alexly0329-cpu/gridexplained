@@ -63,7 +63,7 @@ Set `track: 'trader'` on a lesson to give it a TRADER badge in the menu and head
 - The Next button follows the filter, so Core readers skip Trader lessons.
 - `LANDING` in `js/main.js` sets the lesson shown when the page opens without a `#/lesson` link (currently `solar`).
 - The browser tab title is always “Grid Explained” (`TAB_TITLE`).
-- Trader group 08 also holds `capacity`, `ohio`, `excel` and `cases`; `js/lessons/buckets.js` computes hours per power block for a month.
+- Trader group 08 also holds `capacity`, `ohio`, `excel`, `cases` and `settlements` (ISO settlements, uplift, virtuals, offer rules, market data; written from the FERC Energy Primer, Dec 2023); `js/lessons/buckets.js` computes hours per power block for a month.
 
 ## Layout
 

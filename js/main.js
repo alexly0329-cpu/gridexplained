@@ -46,6 +46,7 @@ import position from './lessons/position.js';
 import loadweather from './lessons/loadweather.js';
 import sqldrills from './lessons/sqldrills.js';
 import auctions from './lessons/auctions.js';
+import settlements from './lessons/settlements.js';
 import regulation from './lessons/regulation.js';
 import fundamentals from './lessons/fundamentals.js';
 import capacity from './lessons/capacity.js';
@@ -63,7 +64,7 @@ const PROJECT_LESSONS = [feasibility, siting, returns, lcoe, financing, build, r
 const SYSTEM_LESSONS = [metrics, loadcurves, loadweather, variable, storage, demand, models]; // from the Renewable Power and Electricity Systems notes
 const TRANSITION_LESSONS = [history, costs, efficiency, enabling, der, spiral, zerocost, access]; // from the Renewable Energy Futures notes
 const TOOL_LESSONS = [windeng, pveng, storagetech, bvp, inverters, sandbox]; // deep dives and an interactive model
-const TRADER_LESSONS = [ohio, auctions, capacity, regulation, sqldrills, excel, techdesk, cases, fundamentals]; // add-on track for power-trading roles; every lesson carries track: 'trader'
+const TRADER_LESSONS = [ohio, auctions, settlements, capacity, regulation, sqldrills, excel, techdesk, cases, fundamentals]; // add-on track for power-trading roles; every lesson carries track: 'trader'
 const LESSONS = [...FOUNDATION_LESSONS, ...SOURCES, ...GRID_LESSONS, ...PROJECT_LESSONS, ...SYSTEM_LESSONS, ...TRANSITION_LESSONS, ...TOOL_LESSONS, ...TRADER_LESSONS];
 const BRAND = 'GRID / EXPLAINED';
 const TAB_TITLE = 'Grid Explained';       // browser tab title, the same on every page
