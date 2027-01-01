@@ -16,7 +16,7 @@ const eff = `
   <text x="14" y="152" style="font-size:8.5px">share of fuel heat → electricity</text>`;
 
 export default {
-  id: 'gas', title: 'Natural Gas', icon: 'flame', time: 9, level: 'Intermediate',
+  id: 'gas', title: 'Natural Gas', icon: 'flame', time: 10, level: 'Intermediate',
   tagline: 'A combined-cycle plant: burn gas, spin a turbine, then squeeze the exhaust for more.',
   stats: [
     { id: 'heat', label: 'Fuel heat', icon: 'flame' }, { id: 'gt', label: 'Gas turbine', icon: 'zap' },
@@ -26,7 +26,7 @@ export default {
   learn: [
     { t: 'Why gas is “dispatchable”', at: 0 }, { t: 'Compress → burn → expand (the gas turbine)', at: 1 },
     { t: 'Why a simple cycle wastes most of its heat', at: 2 }, { t: 'How a second steam cycle lifts efficiency', at: 4 },
-    { t: 'Why every thermal plant needs cooling', at: 5 },
+    { t: 'Why every thermal plant needs cooling', at: 5 }, { t: 'How a plant buys its gas', at: 7 },
   ],
   build(s) {
     s.view(40, 100, 680, 400);
@@ -120,6 +120,14 @@ export default {
       callout: { k: 'warn', t: 'Fuel is a gas plant’s biggest running cost, so electricity prices can follow the gas price.' },
       focus: ['turbine', 'stack', 'gen1', 'gen2', 'tf', 'pylon'],
       flows: ['gasline', 'air', 'heat', 'steam1', 'steam2', 'water1', 'water2', 'elec1', 'elec2', 'elec3', 'hv'],
+    },
+    {
+      // Class ratings: PJM ELCC Class Ratings for the 2029/2030 Base Residual Auction (link in the README).
+      short: 'Buying fuel', tag: 'CONCEPT', title: 'Getting the gas to the plant',
+      body: ['Most plants keep no gas on site, so they rely on the pipeline. Firm space is paid for all year, used or not. Interruptible space costs less and is cut first, often in cold weeks.',
+        'Fuel is bought by the month, the day or the whole weekend. The gas day starts at 10 a.m. Eastern, which does not match the power day. A tight pipeline can issue an operational flow order, which makes it costly to burn more than you scheduled.'],
+      callout: { k: 'know', t: 'A plant that can switch to oil is worth more in a cold snap. For 2029/30 PJM credits a simple gas turbine at 59% of its size, or 76% if it can also burn oil.' },
+      focus: ['gasline', 'turbine', 'gen1'], flows: ['gasline', 'air', 'elec1'],
     },
   ],
 };

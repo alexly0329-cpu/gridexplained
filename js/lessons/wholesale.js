@@ -43,7 +43,7 @@ export default {
   steps: [
     {
       short: 'The ISO', tag: 'CONCEPT', title: 'A neutral operator runs the market',
-      body: ['An independent system operator, or regional transmission organisation, runs the grid and the wholesale market for regions home to about two-thirds of the US population. It dispatches plants, publishes prices and settles the money. The Southeast and most of the West still trade bilaterally.',
+      body: ['An independent system operator, or regional transmission organisation, runs the grid and the wholesale market for regions home to about two-thirds of the US population. It dispatches plants, publishes prices and settles the money. The Southeast and much of the West still trade mostly by contract.',
         'Ohio sits inside PJM. Texas has ERCOT, New York has NYISO, and so on. FERC oversees every ISO except ERCOT. A supplier that serves customers in a region has to deal with that region’s rules.'],
       callout: { k: 'key', t: 'The ISO owns neither plants nor wires. It is the referee that matches supply and demand every few minutes.' },
       focus: ['iso', 'gA', 'gB'], flows: ['f-iso'],
@@ -59,7 +59,7 @@ export default {
       short: 'Price parts', tag: 'NUMBERS', title: 'A price made of three parts',
       body: [`A locational marginal price, or LMP, is the cost of one more MWh at one place. It has three parts: an energy component that is the same system-wide, a congestion component, and a loss component for the power lost on the way.`,
         `Take illustrative numbers. At A the energy part is $${A.e}, congestion is $${A.c} and losses are $${A.l}, so $${PA}. At B, behind a constrained line, congestion adds $${B.c} and losses $${B.l}, so $${PB}.`],
-      callout: { k: 'key', t: 'The energy part is common; local differences live in congestion and losses. How the total splits depends on the ISO’s reference point, and either part can be negative, so compare totals.' },
+      callout: { k: 'key', t: 'The energy part is common; local differences live in congestion and losses. How the total splits depends on the ISO’s reference point, and either part can be negative, so compare totals. LMP Worked by Hand does the arithmetic.' },
       focus: ['gA', 'city', 'pA', 'pB'], flows: ['f-line'], stats: { cong: `$${B.c} at B` },
     },
     {
@@ -87,7 +87,7 @@ export default {
       short: 'Hedging', tag: 'METHOD', title: 'Hedging the gap between places',
       body: ['A financial transmission right pays its holder the difference in day-ahead congestion prices between two points. If you serve load at B but buy at A, a right from A to B pays you when congestion widens the gap, and charges you if congestion runs the other way.',
         'Load-serving entities are allocated rights, as auction revenue rights; anyone creditworthy can buy them in ISO auctions before the period begins. The hedge covers day-ahead congestion only, not losses or real-time gaps.'],
-      callout: { k: 'know', t: 'Hedging congestion is one more layer on top of hedging the hub price. The forward curves lesson covers the hub.' },
+      callout: { k: 'know', t: 'Hedging congestion is one more layer on top of hedging the hub price. The forward curves lesson covers the hub, and FTR Trading covers these rights.' },
       focus: ['gA', 'city', 'pyl', 'pA', 'pB'], flows: ['f-line'],
     },
   ],

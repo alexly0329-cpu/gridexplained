@@ -6,7 +6,7 @@ import { list, bars, code } from './cards.js';
 const NOW = 3100, AVG = 3300, GAP = +(((NOW - AVG) / AVG) * 100).toFixed(1);   // Bcf in storage, and the gap to the five-year average
 
 export default {
-  id: 'fundamentals', group: 'trader', track: 'trader', title: 'Writing a Market Note', icon: 'bulb', time: 10, level: 'Beginner',
+  id: 'fundamentals', group: 'trader', track: 'trader', title: 'Writing a Market Note', icon: 'bulb', time: 11, level: 'Beginner',
   tagline: 'The fundamentals that move power prices, and how to turn them into a short note a sales team can use.',
   stats: [
     { id: 'gas', label: 'Gas storage vs average', icon: 'flame' }, { id: 'sup', label: 'Supply watch', icon: 'factory' },
@@ -17,6 +17,7 @@ export default {
     { t: 'Why a market note exists and who reads it', at: 0 }, { t: 'How gas storage and weather move prices', at: 1 },
     { t: 'What on the supply side to track', at: 2 }, { t: 'What on the demand side to track', at: 3 },
     { t: 'Why wires and constraints matter', at: 4 }, { t: 'How to write the note in four lines', at: 5 },
+    { t: 'Where to find the public data', at: 6 },
   ],
   build(s) {
     s.floor(10, 10, 'grass');
@@ -36,6 +37,7 @@ export default {
     s.card('dem', 'DEMAND SIDE', list([['Data centres', 'large, steady new load'], ['Electrification', 'cars and heat pumps add use'], ['Weather', 'cold and heat swing demand'], ['Efficiency', 'pulls load down']], { gap: 33 }), { w: 300, h: 170, from: 3, until: 3 });
     s.card('wire', 'WIRES AND LIMITS', list([['Constraints', 'cut cheap power off from load'], ['New lines', 'take years, ease price gaps'], ['Outages', 'a line out can spike one zone'], ['Basis', 'tracks the congestion picture']], { gap: 33 }), { w: 300, h: 170, from: 4, until: 4 });
     s.card('note', 'A SAMPLE NOTE (MADE UP)', code([`Headline: West forwards rose 6% this week.`, `Why: colder outlook, gas storage below`, `  average, one large unit offline.`, `So what: Q1 fixed offers may go up;`, `  customers could lock in now.`, `Watch: Thursday gas storage report.`], { y0: 38, gap: 15 }), { w: 300, h: 138, from: 5, until: 5 });
+    s.card('src', 'FREE PUBLIC SOURCES', list([['EIA forms 860 and 923', 'US power plants: size, fuel and output'], ['FERC Form 1', 'a large utility’s costs and assets'], ['Market monitor reports', 'what drove prices each quarter'], ['Grid Status and ISO sites', 'live prices, load and fuel mix']], { gap: 33 }), { w: 300, h: 170, from: 6 });
   },
   steps: [
     {
@@ -79,6 +81,13 @@ export default {
         'State what you know, what you are guessing and what would change your view. Credibility is what makes people read the next one.'],
       callout: { k: 'key', t: 'If a sales rep cannot repeat it to a customer in two sentences, rewrite it.' },
       focus: ['plant', 'dc', 'city'], flows: ['f-line'], stats: { len: 'one screen' },
+    },
+    {
+      short: 'Sources', tag: 'METHOD', title: 'Where the numbers come from',
+      body: ['Good market work can start from free public data. The Energy Information Administration, or EIA, lists US power plants with their size, fuel and output. FERC Form 1 shows a large utility’s costs and assets, and FERC’s eLibrary holds every public filing.',
+        'Each organised market also has a market monitor that reports on what drove prices. For live numbers, use the grid operator’s own site, or Grid Status, which gathers them in one place.'],
+      callout: { k: 'key', t: 'Write the source and the date beside every number you use. Someone will ask.' },
+      focus: ['plant', 'gas', 'dc', 'city'], flows: ['f-line', 'f-gas'],
     },
   ],
 };

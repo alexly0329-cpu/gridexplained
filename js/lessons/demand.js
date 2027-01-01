@@ -24,10 +24,11 @@ const therm = `<path class="ax" d="M28,156H284M28,156V40"/>
   <text x="28" y="170">10 am</text><text x="${TX(15) - 8}" y="170">3 pm</text><text x="${TX(20) - 14}" y="170">8 pm</text><text x="8" y="${TY(22) + 3}">22°</text>
   <text x="12" y="184" style="font-size:8.5px">air conditioner stays off through the peak</text>`;
 
+const BASE = 10, METER = 7, PADDED = 12;          // MW: honest baseline, reading during the event, inflated baseline
 const scale = bars([{ label: 'US capacity', value: 1050, color: '#c9ccd1' }, { label: 'US demand resp.', value: 20, color: '#a6d38b' }], { w: 300, labelW: 112, max: 1500, fmt: (v) => `${v >= 1000 ? '≈ 1,050' : '≈ 20'} GW`, y0: 40, h: 20, gap: 14, note: 'about 1.5–2% of capacity, far cheaper than peakers' });
 
 export default {
-  id: 'demand', group: 'systems', title: 'Demand Response & Flexibility', icon: 'house', time: 10, level: 'Intermediate',
+  id: 'demand', group: 'systems', title: 'Demand Response & Flexibility', icon: 'house', time: 11, level: 'Intermediate',
   tagline: 'The cheapest power plant is often a megawatt you did not need to use: how homes, water heaters and thermostats help balance the grid.',
   stats: [
     { id: 'hi', label: 'Hawaii water heaters', icon: 'droplet' }, { id: 'us', label: 'US demand response', icon: 'chart' },
@@ -37,7 +38,7 @@ export default {
   learn: [
     { t: 'What a “negawatt” is', at: 0 }, { t: 'Load shifting versus curtailing, and the rebound', at: 1 },
     { t: 'How water heaters become a virtual power plant', at: 2 }, { t: 'How a thermostat stores cooling', at: 3 },
-    { t: 'Why demand flexibility replaces emergency demand response', at: 5 },
+    { t: 'Why demand flexibility replaces emergency demand response', at: 5 }, { t: 'How a baseline decides what is paid', at: 6 },
   ],
   build(s) {
     s.floor(10, 10, 'grass');
@@ -55,6 +56,7 @@ export default {
     s.card('therm', 'A THERMOSTAT AS A FLYWHEEL', therm, { w: 300, h: 194, from: 3, until: 3 });
     s.card('scale', 'HOW BIG IS IT ALREADY?', scale + list([['OG&E SmartHours', '120,000 homes; peak $0.10 → $1.00 per kWh'], ['Savings', 'about $200–300 per household a summer']], { y0: 130, gap: 30 }), { w: 300, h: 196, from: 4, until: 4 });
     s.card('flex', 'FROM EMERGENCY TO EVERYDAY', list([['Legacy demand response', '10–20 calls a year, to dodge peakers'], ['Demand flexibility', 'daily price or carbon signals'], ['Automated devices', 'thermostats, heaters, chargers, batteries'], ['The hurdle', 'getting customers to enrol at the point of sale']], { gap: 33 }), { w: 300, h: 170, from: 5, until: 5 });
+    s.card('base', 'ONE FACTORY, ONE EVENT', bars([{ label: 'Honest baseline', value: BASE, color: '#cfe3b2' }, { label: 'Padded baseline', value: PADDED, color: '#f1b3a3' }, { label: 'Meter in the event', value: METER, color: '#c9ccd1' }], { w: 300, labelW: 124, y0: 40, h: 20, gap: 14, fmt: (v) => `${v} MW`, note: `paid for ${BASE - METER} MW, or for ${PADDED - METER} MW if padded` }), { w: 300, h: 160, from: 6 });
   },
   steps: [
     {
@@ -98,6 +100,13 @@ export default {
         'Automated price or carbon signals drive thermostats, heaters, chargers and home batteries by API. The bottleneck is getting customers enrolled, best done when the device is sold.'],
       callout: { k: 'key', t: 'Using existing loads is far cheaper than building grid batteries, but it needs automation, not asking people to remember.' },
       focus: ['control', 'home', 'heater', 'ev', 'factory', 'solar'], flows: ['sig-home', 'sig-heater', 'sig-ev', 'sig-factory', 'f-sol'],
+    },
+    {
+      short: 'Baseline', tag: 'NUMBERS', title: 'Measuring power that was not used',
+      body: [`A meter cannot read power that was not used. The market estimates normal use, often from similar recent days. This is the baseline. With a ${BASE} MW baseline and a ${METER} MW meter reading, the factory is paid for ${BASE - METER} MW.`,
+        `The estimate can be cheated. If the factory runs extra machines on those days, the baseline might be ${PADDED} MW. The same reading now pays for ${PADDED - METER} MW. FERC has fined firms for it.`],
+      callout: { k: 'key', t: 'Before you value a demand response deal, ask how the baseline is set and who checks it.' },
+      focus: ['factory', 'control'], flows: ['sig-factory'],
     },
   ],
 };

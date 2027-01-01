@@ -21,14 +21,17 @@ export function table(head, rows, { cols, y0 = 32, rowH = 20, hl, W = 276 } = {}
   let out = head.map((h, i) => `<text x="${cols[i]}" y="${y0}" style="font-size:8px;font-weight:700;letter-spacing:.06em;fill:var(--muted)">${esc(h.toUpperCase())}</text>`).join('') + `<path d="M12,${y0 + 6}H${W}" stroke="var(--obj-edge)" stroke-width="1"/>`;
   rows.forEach((r, j) => {
     const y = y0 + 22 + j * rowH;
-    if (hl === j) out += `<rect x="8" y="${y - 12}" width="${W - 4}" height="${rowH - 2}" fill="#e9fc82" opacity=".55"/>`;
+    if (hl === j) out += `<rect x="8" y="${y - 12}" width="${W - 4}" height="${rowH - 2}" fill="#e9fc82" style="opacity:var(--hl,.55)"/>`;
     out += r.map((c, i) => `<text x="${cols[i]}" y="${y}" style="font-size:9.5px;fill:var(--ink);${i === 0 ? 'font-weight:700' : ''}">${esc(c)}</text>`).join('');
   });
   return out;
 }
+// One code() line with its figure pushed to a fixed right edge. Use with { pre: true }.
+export const row = (text, figure, width = 42) => text.padEnd(width - figure.length) + figure;
 // Monospace lines for query/formula cards (≈54 characters fit a 300 px card).
-export function code(lines, { y0 = 34, gap = 12 } = {}) {
-  return lines.map((t, i) => `<text x="12" y="${y0 + i * gap}" style="font-family:var(--mono);font-size:8.5px;fill:var(--ink)">${esc(t)}</text>`).join('');
+// pre: keep runs of spaces, which svg text would otherwise collapse, so figures line up.
+export function code(lines, { y0 = 34, gap = 12, pre = false } = {}) {
+  return lines.map((t, i) => `<text x="12" y="${y0 + i * gap}" style="font-family:var(--mono);font-size:8.5px;fill:var(--ink)">${pre ? esc(t).replace(/ /g, '\u00a0') : esc(t)}</text>`).join('');
 }
 // Vertical columns with a label under each: rows = [{label, value, color}].
 export function cols(rows, { w = 300, y0 = 36, h = 96, max, fmt } = {}) {

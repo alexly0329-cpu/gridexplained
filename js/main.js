@@ -53,6 +53,19 @@ import capacity from './lessons/capacity.js';
 import ohio from './lessons/ohio.js';
 import excel from './lessons/excel.js';
 import cases from './lessons/cases.js';
+import marketday from './lessons/marketday.js';
+import lmpmath from './lessons/lmpmath.js';
+import ftr from './lessons/ftr.js';
+import virtuals from './lessons/virtuals.js';
+import options from './lessons/options.js';
+import ancillary from './lessons/ancillary.js';
+import batterydesk from './lessons/batterydesk.js';
+import enforcement from './lessons/enforcement.js';
+import capmarkets from './lessons/capmarkets.js';
+import ratemaking from './lessons/ratemaking.js';
+import fercorders from './lessons/fercorders.js';
+import largeloads from './lessons/largeloads.js';
+import west from './lessons/west.js';
 import sandbox from './lessons/sandbox.js';
 import { techbook, techmarket, techdesk } from './lessons/deskbasics.js';
 
@@ -64,12 +77,13 @@ const PROJECT_LESSONS = [feasibility, siting, returns, lcoe, financing, build, r
 const SYSTEM_LESSONS = [metrics, loadcurves, loadweather, variable, storage, demand, models]; // from the Renewable Power and Electricity Systems notes
 const TRANSITION_LESSONS = [history, costs, efficiency, enabling, der, spiral, zerocost, access]; // from the Renewable Energy Futures notes
 const TOOL_LESSONS = [windeng, pveng, storagetech, bvp, inverters, sandbox]; // deep dives and an interactive model
-const TRADER_LESSONS = [ohio, auctions, settlements, capacity, regulation, sqldrills, excel, techdesk, cases, fundamentals]; // add-on track for power-trading roles; every lesson carries track: 'trader'
-const LESSONS = [...FOUNDATION_LESSONS, ...SOURCES, ...GRID_LESSONS, ...PROJECT_LESSONS, ...SYSTEM_LESSONS, ...TRANSITION_LESSONS, ...TOOL_LESSONS, ...TRADER_LESSONS];
+const TRADER_LESSONS = [ohio, auctions, marketday, settlements, lmpmath, ftr, virtuals, options, ancillary, batterydesk, capacity, regulation, enforcement, sqldrills, excel, techdesk, cases, fundamentals]; // add-on track for power-trading roles; every lesson carries track: 'trader'
+const CONSULTANT_LESSONS = [capmarkets, ratemaking, fercorders, largeloads, west]; // add-on track for energy-consulting roles; every lesson carries track: 'consultant'
+const LESSONS = [...FOUNDATION_LESSONS, ...SOURCES, ...GRID_LESSONS, ...PROJECT_LESSONS, ...SYSTEM_LESSONS, ...TRANSITION_LESSONS, ...TOOL_LESSONS, ...TRADER_LESSONS, ...CONSULTANT_LESSONS];
 const BRAND = 'GRID / EXPLAINED';
 const TAB_TITLE = 'Grid Explained';       // browser tab title, the same on every page
 const LANDING = 'wholesale';                  // lesson shown when the page opens without a #/lesson link
-const GROUPS = [['01', 'Foundations', FOUNDATION_LESSONS], ['02', 'Sources', SOURCES], ['03', 'The grid', GRID_LESSONS], ['04', 'Projects & finance', PROJECT_LESSONS], ['05', 'Electricity systems', SYSTEM_LESSONS], ['06', 'The energy transition', TRANSITION_LESSONS], ['07', 'Deep dives & sandbox', TOOL_LESSONS], ['08', 'Trader desk', TRADER_LESSONS]];
+const GROUPS = [['01', 'Foundations', FOUNDATION_LESSONS], ['02', 'Sources', SOURCES], ['03', 'The grid', GRID_LESSONS], ['04', 'Projects & finance', PROJECT_LESSONS], ['05', 'Electricity systems', SYSTEM_LESSONS], ['06', 'The energy transition', TRANSITION_LESSONS], ['07', 'Deep dives & sandbox', TOOL_LESSONS], ['08', 'Trader desk', TRADER_LESSONS], ['09', 'Consultant desk', CONSULTANT_LESSONS]];
 const SOON = [];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -77,7 +91,7 @@ const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
-const md = (t) => t.replace(/`([^`]+)`/g, '<code>$1</code>');
+const md = (t) => t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/−(?=\$?\d)/g, '−\u2060');   // word joiner: a minus sign never ends a line without its number
 const pad = (n) => String(n).padStart(2, '0');
 
 document.getElementById('app').innerHTML = `${spriteHTML()}
@@ -123,11 +137,11 @@ $('#scrim').onclick = closeAll;
 $('#menu').onclick = () => { drawNav(); open($('#drawer'), true); };
 const openSearch = () => { $('#modal').classList.add('open'); $('#scrim').classList.add('open'); $('#q').value = ''; results(''); $('#q').focus(); };
 $('#search').onclick = openSearch;
-const link = (l, i) => `<button class="lesson-link ${L && l.id === L.id ? 'cur' : ''}" data-go="${l.id}"><span class="n">${done.has(l.id) ? '✓' : pad(i + 1)}</span><span><span class="t">${l.title}</span><small>${l.tagline}</small></span>${l.track === 'trader' ? '<i class="bd">TRADER</i>' : ''}</button>`;
+const link = (l, i) => `<button class="lesson-link ${L && l.id === L.id ? 'cur' : ''}" data-go="${l.id}"><span class="n">${done.has(l.id) ? '✓' : pad(i + 1)}</span><span><span class="t">${l.title}</span><small>${l.tagline}</small></span>${l.track ? `<i class="bd ${l.track}">${l.track.toUpperCase()}</i>` : ''}</button>`;
 // Drawer: one accordion per lesson group, listed one under another.
 const openGroups = new Set();
-let navFilter = store.get('grid-filter', 'core'); // all | core | trader; the menu opens on Core until the reader picks another view
-const showIn = (l) => navFilter === 'all' || (navFilter === 'trader') === (l.track === 'trader');
+let navFilter = store.get('grid-filter', 'core'); // all | core | trader | consultant; the menu opens on Core until the reader picks another view
+const showIn = (l) => navFilter === 'all' || navFilter === (l.track || 'core');
 function drawNav() {
   const groups = GROUPS.map(([n, name, list]) => [n, name, list, list.filter(showIn)]).filter((g) => g[3].length);
   // Only one group is open at a time: keep the open one if the filter still shows it, else the current lesson's group, else the first.
@@ -135,7 +149,7 @@ function drawNav() {
   openGroups.clear(); if (pick) openGroups.add(pick[0]);
   const inner = groups
     .map(([n, name, list, shown]) => `<details class="acc inner" data-g="${n}" ${openGroups.has(n) ? 'open' : ''}><summary><span class="gn">${n}</span><span class="gt">${name}</span><em>${shown.length}</em></summary>${shown.map((l, i) => link(l, i)).join('')}</details>`).join('');
-  const seg = `<div class="seg" role="group" aria-label="Filter lessons">${[['all', 'All'], ['core', 'Core'], ['trader', 'Trader']].map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${navFilter === k}">${t}</button>`).join('')}</div>`;
+  const seg = `<div class="seg" role="group" aria-label="Filter lessons">${[['all', 'All'], ['core', 'Core'], ['trader', 'Trader'], ['consultant', 'Consultant']].map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${navFilter === k}">${t}</button>`).join('')}</div>`;
   $('#drawer').innerHTML = `<div class="brand"><i></i><span>${BRAND}</span></div>${seg}<div class="accs">${inner}</div>`
     + `<p class="disclaimer">Educational material, not trading or investment advice. Many figures are illustrative or come from 2019–2020 sources; check dates and primary sources before relying on any number.</p>`
     + (SOON.length ? `<h4>Coming soon</h4>${SOON.map((t) => `<div class="lesson-link soon"><span class="n">–</span><span><span class="t">${t}</span></span></div>`).join('')}` : '');
@@ -168,7 +182,7 @@ function mount(l) {
   stopPlay();
   L = l;
   $('#page').className = l.sandbox ? 'layout' : 'layout fit';   // "fit": on desktop the lesson fills the window height
-  if (l.track === 'trader' && navFilter === 'core') navFilter = 'all';   // a shared link to a Trader lesson opens with it visible in the menu
+  if (l.track && !showIn(l)) navFilter = 'all';   // a shared link to a Trader or Consultant lesson opens with it visible in the menu
   const [gn, gname, glist] = GROUPS.find((g) => g[2].includes(l));
   const vis = glist.filter((x) => showIn(x) || x === l);   // lesson numbers follow the menu filter
   openGroups.clear(); openGroups.add(gn);                   // the menu opens on the current lesson's group
@@ -182,7 +196,7 @@ function mount(l) {
   $('#page').innerHTML = `
   <section class="card stage-card">
     <div class="crumb">${gn}. ${gname} <span style="opacity:.5">/</span> <b>Lesson ${vis.indexOf(l) + 1} of ${vis.length}</b></div>
-    <div class="titlerow"><h1>${l.title}</h1><span class="chip">${ic('clock')} ${l.time} min</span><span class="chip">${ic('gauge')} ${l.level}</span><span class="chip s">${ic('layers')} ${l.steps.length} steps</span>${l.track === 'trader' ? '<span class="chip t">TRADER</span>' : ''}</div>
+    <div class="titlerow"><h1>${l.title}</h1><span class="chip">${ic('clock')} ${l.time} min</span><span class="chip">${ic('gauge')} ${l.level}</span><span class="chip s">${ic('layers')} ${l.steps.length} steps</span>${l.track ? `<span class="chip t ${l.track}">${l.track.toUpperCase()}</span>` : ''}</div>
     <p class="tagline">${l.tagline}</p>
     <div class="stage">
       <div class="stats">${l.stats.map((x) => `<div class="stat" data-stat="${x.id}"><small>${ic(x.icon)} ${x.label}</small><b>—</b></div>`).join('')}</div>
@@ -263,7 +277,7 @@ function declutter() {
   }
   pills.forEach((l) => l.p.setAttribute('transform', `translate(${l.x},${l.ny})`));
 }
-// The next lesson follows the menu filter, so Core readers are not sent into Trader lessons.
+// The next lesson follows the menu filter, so Core readers are not sent into Trader or Consultant lessons.
 function nextLesson() { const pool = LESSONS.filter((x) => showIn(x) || x === L); return pool[pool.indexOf(L) + 1]; }
 function go(i) { i = Math.max(0, Math.min(L.steps.length - 1, i)); location.hash = `#/${L.id}/${i + 1}`; }
 function next(cross = true) { if (step < L.steps.length - 1) go(step + 1); else if (cross) { const n = nextLesson(); if (n) location.hash = `#/${n.id}/1`; } }

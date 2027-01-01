@@ -5,7 +5,7 @@ import { list, table, bars } from './cards.js';
 // virtual transactions, offer caps, mitigation and shortage pricing. Money figures are illustrative and computed here.
 const DA = { mw: 100, px: 40 }, RT = { mw: 110, px: 65 };            // one hour: day-ahead schedule vs. metered real-time load
 const DA_COST = DA.mw * DA.px, DEV = RT.mw - DA.mw, RT_COST = DEV * RT.px, TOTAL = DA_COST + RT_COST;
-const VIRT = 10, VIRT_PNL = VIRT * (RT.px - DA.px);                  // a 10 MW virtual sale: sell at day-ahead, buy back in real time
+const VIRT = 10, VIRT_PNL = VIRT * (DA.px - RT.px);                  // a 10 MW virtual sale: sell at day-ahead, buy back in real time
 const ISO_BILL = 4720, GAP = ISO_BILL - TOTAL;                        // shadow settlement: the ISO's number vs. our rebuild
 const fmt = (n) => n.toLocaleString('en-US');
 
@@ -64,9 +64,9 @@ export default {
     },
     {
       short: 'Virtuals', tag: 'CONCEPT', title: 'Financial bids that move real prices',
-      body: [`A virtual bid buys or sells day-ahead and reverses the same MW in real time, with no delivery. Selling ${VIRT} MW at $${DA.px} and buying back at $${RT.px} loses $${fmt(-VIRT_PNL)}.`,
+      body: [`A virtual bid buys or sells day-ahead and reverses the same MW in real time, with no delivery. A virtual sale is called an INC and a virtual purchase a DEC. This INC sells ${VIRT} MW at $${DA.px}, buys back at $${RT.px} and loses $${fmt(-VIRT_PNL)}.`,
         'Virtuals still set day-ahead prices and change which plants are committed. Competition among them tends to pull the two prices together, which is why they are also called convergence bids.'],
-      callout: { k: 'know', t: 'The day-ahead to real-time spread, by node and hour, is a standard metric to monitor.' },
+      callout: { k: 'know', t: 'The day-ahead to real-time spread, by node and hour, is a standard metric to monitor. The Virtual Trading lesson works through both sides.' },
       focus: ['iso', 'desk'], flows: ['f-bill'],
     },
     {
